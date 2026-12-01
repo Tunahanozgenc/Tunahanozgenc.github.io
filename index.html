@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tunahan Özgenç — Mobile & Web Developer</title>
+  <meta name="description" content="Tunahan Özgenç — Bilgisayar Mühendisliği Öğrencisi, Flutter, Kotlin, Astro ve Supabase odaklı Mobil & Web Geliştirici." />
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050811',
+            slateGlass: '#0B1120',
+            electric: '#38BDF8',
+            indigoAccent: '#6366F1',
+            emeraldAccent: '#10B981',
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #050811;
+      --surface-glass: rgba(11, 17, 32, 0.72);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --cyan-glow: rgba(56, 189, 248, 0.16);
+      --indigo-glow: rgba(99, 102, 241, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: #E2E8F0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050811;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38BDF8;
+    }
+
+    /* Ambient Aurora Blobs */
+    .aurora-blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(110px);
+      opacity: 0.28;
+      pointer-events: none;
+      will-change: transform;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .aurora-blob-2 {
+      animation: driftReverse 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(40px, -30px) scale(1.08); }
+      100% { transform: translate(-25px, 35px) scale(0.95); }
+    }
+    @keyframes driftReverse {
+      0% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(-45px, 25px) scale(1.1); }
+      100% { transform: translate(30px, -25px) scale(0.96); }
+    }
+
+    /* Glassmorphic Card + Mouse-Tracking Spotlight */
+    .spotlight-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(11, 17, 32, 0.85) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(56, 189, 248, 0.14),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+    .spotlight-card:hover {
+      border-color: rgba(56, 189, 248, 0.28);
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.7), 0 0 24px -8px rgba(56, 189, 248, 0.18);
+    }
+    .spotlight-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Gold/Cyan Highlight Card for Teknofest */
+    .teknofest-card::before {
+      background: radial-gradient(
+        460px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(250, 204, 21, 0.16),
+        rgba(56, 189, 248, 0.08) 40%,
+        transparent 65%
+      );
+    }
+    .teknofest-card:hover {
+      border-color: rgba(250, 204, 21, 0.35);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Typewriter Cursor */
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background-color: #38BDF8;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 0.9s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Active Nav Link */
+    .nav-link {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-link.active {
+      color: #38BDF8;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38BDF8, #6366F1);
+    }
+
+    /* Timeline Node Pulse */
+    .timeline-node {
+      transition: all 0.4s ease;
+    }
+    .timeline-item.visible .timeline-node {
+      background-color: #38BDF8;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
+      transform: scale(1.15);
+    }
+
+    /* Modal Animation */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: scale(0.94) translateY(16px);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Toast Notification */
+    .toast {
+      transform: translateY(24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Code syntax colors */
+    .tok-kw { color: #C084FC; }
+    .tok-cls { color: #38BDF8; }
+    .tok-str { color: #34D399; }
+    .tok-fn { color: #60A5FA; }
+    .tok-num { color: #FBBF24; }
+    .tok-cmt { color: #64748B; font-style: italic; }
+    .tok-key { color: #7DD3FC; }
+  </style>
+</head>
+<body class="antialiased selection:bg-electric/30 selection:text-white">
+
+  <!-- Interactive Background Canvas (Constellation Starfield) -->
+  <canvas id="bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Floating Glassmorphic Navigation Bar -->
+  <header class="fixed top-0 left-0 right-0 z-40 px-4 sm:px-6 pt-4">
+    <nav class="max-w-6xl mx-auto rounded-2xl bg-slateGlass/75 backdrop-blur-xl border border-white/10 px-4 sm:px-6 py-3 flex items-center justify-between shadow-2xl shadow-black/40">
+      <!-- Logo -->
+      <a href="#hero" class="font-mono font-semibold text-base sm:text-lg tracking-tight text-white flex items-center gap-1 group">
+        <span class="text-electric group-hover:-translate-x-0.5 transition-transform">&lt;</span>
+        <span>Tunahan</span>
+        <span class="text-electric group-hover:translate-x-0.5 transition-transform">/&gt;</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#about" class="nav-link hover:text-white" data-i18n="nav_about">Hakkımda</a>
+        <a href="#stack" class="nav-link hover:text-white" data-i18n="nav_stack">Yetenekler</a>
+        <a href="#projects" class="nav-link hover:text-white" data-i18n="nav_projects">Projeler</a>
+        <a href="#journey" class="nav-link hover:text-white" data-i18n="nav_journey">Yolculuk</a>
+        <a href="#contact" class="nav-link hover:text-white" data-i18n="nav_contact">İletişim</a>
+      </div>
+
+      <!-- Right Controls: Language Switcher + GitHub + Mobile Menu Button -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- TR | EN Switcher -->
+        <button id="lang-toggle" type="button" aria-label="Dil Değiştir / Switch Language"
+          class="font-mono text-xs font-semibold px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition flex items-center gap-1.5 cursor-pointer">
+          <span id="lang-tr" class="text-electric">TR</span>
+          <span class="text-slate-500">|</span>
+          <span id="lang-en" class="text-slate-400">EN</span>
+        </button>
+
+        <!-- GitHub Icon Link -->
+        <a href="https://github.com/Tunahanozgenc" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+          class="p-2 rounded-xl bg-white/5 hover:bg-electric/15 border border-white/10 hover:border-electric/40 text-slate-200 hover:text-electric transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" aria-label="Menü"
+          class="md:hidden p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden max-w-6xl mx-auto mt-2 rounded-2xl bg-slateGlass/95 backdrop-blur-xl border border-white/10 p-4 shadow-2xl">
+      <div class="flex flex-col gap-3 text-sm font-medium text-slate-200">
+        <a href="#about" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-white/5" data-i18n="nav_about">Hakkımda</a>
+        <a href="#stack" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-white/5" data-i18n="nav_stack">Yetenekler</a>
+        <a href="#projects" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-white/5" data-i18n="nav_projects">Projeler</a>
+        <a href="#journey" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-white/5" data-i18n="nav_journey">Yolculuk</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-white/5" data-i18n="nav_contact">İletişim</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- =========================================================
+         HERO SECTION (2-Column Split)
+    ========================================================== -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-28 pb-20 px-4 sm:px-6 overflow-hidden">
+      <!-- Ambient Aurora Blobs -->
+      <div class="aurora-blob w-80 h-80 sm:w-[460px] sm:h-[460px] bg-electric/40 -top-16 -left-24"></div>
+      <div class="aurora-blob aurora-blob-2 w-80 h-80 sm:w-[440px] sm:h-[440px] bg-indigoAccent/40 top-32 -right-24"></div>
+
+      <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Column -->
+        <div class="lg:col-span-6 space-y-6 reveal visible">
+          <!-- Status Badge -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emeraldAccent/10 border border-emeraldAccent/25 text-emeraldAccent text-xs font-mono font-medium">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emeraldAccent opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emeraldAccent"></span>
+            </span>
+            <span data-i18n="hero_status">Aktif Geliştirici • Mobil & Web</span>
+          </div>
+
+          <!-- Name Heading -->
+          <div class="space-y-3">
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+              <span class="bg-gradient-to-r from-white via-sky-100 to-electric bg-clip-text text-transparent">
+                Tunahan Özgenç
+              </span>
+            </h1>
+
+            <!-- Typewriter Role -->
+            <div class="h-8 sm:h-9 flex items-center font-mono text-base sm:text-lg text-electric font-medium">
+              <span class="text-slate-500 mr-2">&gt;</span>
+              <span id="typewriter-text"></span>
+              <span class="typing-cursor"></span>
+            </div>
+          </div>
+
+          <!-- Realistic Grounded Intro -->
+          <p class="text-slate-300/90 text-base sm:text-lg leading-relaxed max-w-xl" data-i18n="hero_desc">
+            Süslü kavramlar biriktirmek yerine sıfırdan çalışan, uçtan uca mobil ve web ürünleri geliştiriyorum. Temiz mimari, yüksek hız ve gerçek kullanıcı deneyimi odağıyla fikirleri canlı sistemlere dönüştürüyorum.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#projects"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-electric to-indigoAccent text-obsidian font-semibold text-sm shadow-lg shadow-electric/20 hover:shadow-electric/40 hover:scale-[1.02] active:scale-[0.98] transition">
+              <span data-i18n="hero_cta_projects">Projeleri İncele</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+
+            <a href="https://github.com/Tunahanozgenc" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-electric/40 text-white font-medium text-sm transition">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/tunahan-%C3%B6zgen%C3%A7-0b582225b/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-electric/40 text-white font-medium text-sm transition">
+              <svg class="w-4 h-4 fill-current text-sky-400" viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive macOS Developer Code / Terminal Window -->
+        <div class="lg:col-span-6 reveal visible" style="transition-delay: 120ms;">
+          <div class="rounded-2xl bg-[#090F1E]/90 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/60 overflow-hidden">
+            <!-- Window Titlebar & Tabs -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-white/[0.03] border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500/90"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400/90"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400/90"></span>
+              </div>
+
+              <!-- Switchable Tabs -->
+              <div class="flex items-center gap-1 font-mono text-xs">
+                <button type="button" data-tab="dart" class="code-tab px-3 py-1 rounded-lg bg-electric/15 text-electric border border-electric/30 transition cursor-pointer">
+                  tunahan.dart
+                </button>
+                <button type="button" data-tab="json" class="code-tab px-3 py-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 border border-transparent transition cursor-pointer">
+                  stack.json
+                </button>
+                <button type="button" data-tab="terminal" class="code-tab px-3 py-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 border border-transparent transition cursor-pointer flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent"></span>
+                  terminal
+                </button>
+              </div>
+            </div>
+
+            <!-- Tab Content: tunahan.dart -->
+            <div id="tab-dart" class="tab-panel p-5 font-mono text-xs sm:text-[13px] leading-6 overflow-x-auto min-h-[310px]">
+<pre class="text-slate-300"><code><span class="tok-cmt">// Realistic developer profile — no buzzword bloat</span>
+<span class="tok-kw">class</span> <span class="tok-cls">TunahanOzgenc</span> {
+  <span class="tok-kw">final</span> <span class="tok-cls">String</span> role = <span class="tok-str">'Computer Engineering Student'</span>;
+  <span class="tok-kw">final</span> <span class="tok-cls">String</span> focus = <span class="tok-str">'End-to-End Mobile &amp; Web Apps'</span>;
+  <span class="tok-kw">final</span> <span class="tok-cls">String</span> location = <span class="tok-str">'Erzurum, Türkiye'</span>;
+
+  <span class="tok-kw">final</span> <span class="tok-cls">List</span>&lt;<span class="tok-cls">String</span>&gt; coreStack = [
+    <span class="tok-str">'Flutter'</span>, <span class="tok-str">'Kotlin'</span>, <span class="tok-str">'Supabase'</span>,
+    <span class="tok-str">'Astro'</span>, <span class="tok-str">'Firebase'</span>, <span class="tok-str">'Python / PyTorch'</span>,
+  ];
+
+  <span class="tok-kw">final</span> <span class="tok-cls">String</span> highlight = <span class="tok-str">'Teknofest 2024 Finalist 🏆'</span>;
+
+  <span class="tok-cls">String</span> <span class="tok-fn">shipProduct</span>() =&gt;
+      <span class="tok-str">'Clean architecture + fast UX + real backend.'</span>;
+}</code></pre>
+            </div>
+
+            <!-- Tab Content: stack.json -->
+            <div id="tab-json" class="tab-panel hidden p-5 font-mono text-xs sm:text-[13px] leading-6 overflow-x-auto min-h-[310px]">
+<pre class="text-slate-300"><code>{
+  <span class="tok-key">"developer"</span>: <span class="tok-str">"Tunahan Özgenç"</span>,
+  <span class="tok-key">"mobile"</span>: [<span class="tok-str">"Flutter"</span>, <span class="tok-str">"Dart"</span>, <span class="tok-str">"Kotlin"</span>, <span class="tok-str">"Riverpod"</span>],
+  <span class="tok-key">"web"</span>: [<span class="tok-str">"Astro"</span>, <span class="tok-str">"Tailwind CSS"</span>, <span class="tok-str">"TypeScript"</span>],
+  <span class="tok-key">"backend"</span>: [<span class="tok-str">"Supabase"</span>, <span class="tok-str">"Firebase"</span>, <span class="tok-str">"FastAPI"</span>, <span class="tok-str">"PostgreSQL"</span>],
+  <span class="tok-key">"ai_cv"</span>: [<span class="tok-str">"Python"</span>, <span class="tok-str">"PyTorch"</span>, <span class="tok-str">"OpenCV"</span>, <span class="tok-str">"YOLOv8"</span>],
+  <span class="tok-key">"architecture"</span>: [<span class="tok-str">"Clean Architecture"</span>, <span class="tok-str">"MVVM"</span>, <span class="tok-str">"RLS"</span>],
+  <span class="tok-key">"openToCollaborate"</span>: <span class="tok-kw">true</span>
+}</code></pre>
+            </div>
+
+            <!-- Tab Content: Interactive Mini Terminal -->
+            <div id="tab-terminal" class="tab-panel hidden p-4 font-mono text-xs sm:text-[13px] min-h-[310px] flex flex-col justify-between">
+              <div id="terminal-output" class="space-y-2 max-h-[210px] overflow-y-auto pr-1 text-slate-300">
+                <div class="text-slate-400">TunahanOS v2.4 — <span class="text-electric">help</span> yaz veya aşağıdaki komutlara tıkla.</div>
+              </div>
+
+              <div class="pt-3 mt-3 border-t border-white/10 space-y-2.5">
+                <!-- Quick Command Chips -->
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" class="term-chip px-2 py-0.5 rounded-md bg-white/5 hover:bg-electric/20 text-electric border border-white/10 transition cursor-pointer" data-cmd="whoami">whoami</button>
+                  <button type="button" class="term-chip px-2 py-0.5 rounded-md bg-white/5 hover:bg-electric/20 text-electric border border-white/10 transition cursor-pointer" data-cmd="projects">projects</button>
+                  <button type="button" class="term-chip px-2 py-0.5 rounded-md bg-white/5 hover:bg-electric/20 text-electric border border-white/10 transition cursor-pointer" data-cmd="stack">stack</button>
+                  <button type="button" class="term-chip px-2 py-0.5 rounded-md bg-white/5 hover:bg-electric/20 text-electric border border-white/10 transition cursor-pointer" data-cmd="socials">socials</button>
+                  <button type="button" class="term-chip px-2 py-0.5 rounded-md bg-white/5 hover:bg-rose-500/20 text-rose-300 border border-white/10 transition cursor-pointer" data-cmd="clear">clear</button>
+                </div>
+
+                <!-- Terminal Input Form -->
+                <form id="terminal-form" class="flex items-center gap-2">
+                  <span class="text-emeraldAccent font-semibold">tunahan@dev:~$</span>
+                  <input id="terminal-input" type="text" autocomplete="off" placeholder="help..."
+                    class="flex-1 bg-transparent text-white placeholder-slate-500 focus:outline-none text-xs sm:text-[13px]" />
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BENTO GRID — YAKLAŞIM & ODAK (About & Philosophy)
+    ========================================================== -->
+    <section id="about" class="py-20 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-12 reveal">
+          <span class="font-mono text-xs uppercase tracking-widest text-electric" data-i18n="about_kicker">// Yaklaşım & Odak</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2" data-i18n="about_title">Koddan Ürüne Mühendislik</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+          <!-- Card 1 (Wide): Teoriden Ürüne -->
+          <div class="md:col-span-7 spotlight-card rounded-2xl p-6 sm:p-8 reveal">
+            <div class="w-11 h-11 rounded-xl bg-electric/15 border border-electric/30 flex items-center justify-center text-electric mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3" data-i18n="bento1_title">Teoriden Ürüne</h3>
+            <p class="text-slate-300/90 leading-relaxed text-sm sm:text-base" data-i18n="bento1_desc">
+              Atatürk Üniversitesi Bilgisayar Mühendisliği öğrencisi olarak odağım, kullanılmayan terimler listelemek değil; sahada çalışan, gerçek kullanıcıların dokunduğu ürünler çıkarmak. Mobil arayüzden veritabanı güvenliğine kadar süreci uçtan uca sahipleniyorum.
+            </p>
+          </div>
+
+          <!-- Card 2 (Highlight): Teknofest '24 Finalist -->
+          <div class="md:col-span-5 spotlight-card teknofest-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 80ms;">
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" />
+                </svg>
+              </div>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">2024</span>
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2.5" data-i18n="bento2_title">Teknofest '24 Finalist</h3>
+            <p class="text-slate-300/90 leading-relaxed text-sm sm:text-base" data-i18n="bento2_desc">
+              Turizm Teknolojileri kategorisinde geliştirdiğimiz akıllı turizm mobil uygulaması <strong class="text-white">SmartStay</strong> ile Türkiye finallerine kaldık.
+            </p>
+          </div>
+
+          <!-- Card 3: Mimari Disiplin -->
+          <div class="md:col-span-5 spotlight-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 140ms;">
+            <div class="w-11 h-11 rounded-xl bg-indigoAccent/15 border border-indigoAccent/30 flex items-center justify-center text-indigo-300 mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2.5" data-i18n="bento3_title">Mimari Disiplin</h3>
+            <p class="text-slate-300/90 leading-relaxed text-sm sm:text-base mb-4" data-i18n="bento3_desc">
+              Büyüdükçe dağılmayan projeler için sürdürülebilir klasörleme, katman ayrımı ve veri güvenliğini ilk günden kurguluyorum.
+            </p>
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-sky-300">Riverpod</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-indigo-300">Clean Architecture</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-emerald-300">Supabase RLS</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300">MVVM</span>
+            </div>
+          </div>
+
+          <!-- Card 4 (Wide): Çoklu Platform -->
+          <div class="md:col-span-7 spotlight-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 200ms;">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2" data-i18n="bento4_title">Çoklu Platform Ekosistemi</h3>
+            <p class="text-slate-400 text-sm mb-6" data-i18n="bento4_desc">Farklı platformları tek bir ürün vizyonunda birleştiriyorum.</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-electric/40 transition">
+                <div class="text-electric font-mono text-xs mb-1" data-i18n="plat_mobile">Mobil</div>
+                <div class="text-white font-semibold text-sm">Flutter &amp; Kotlin</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-indigoAccent/40 transition">
+                <div class="text-indigo-300 font-mono text-xs mb-1">Web</div>
+                <div class="text-white font-semibold text-sm">Astro &amp; Tailwind</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-emeraldAccent/40 transition">
+                <div class="text-emeraldAccent font-mono text-xs mb-1">Backend</div>
+                <div class="text-white font-semibold text-sm">Supabase &amp; FastAPI</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-amber-400/40 transition">
+                <div class="text-amber-300 font-mono text-xs mb-1">AI / CV</div>
+                <div class="text-white font-semibold text-sm">PyTorch &amp; OpenCV</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INTERACTIVE TECH STACK SECTION
+    ========================================================== -->
+    <section id="stack" class="py-20 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-12 reveal">
+          <span class="font-mono text-xs uppercase tracking-widest text-electric" data-i18n="stack_kicker">// Teknoloji Yığını</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2" data-i18n="stack_title">Aktif Kullandığım Teknolojiler</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Mobile Group -->
+          <div class="spotlight-card rounded-2xl p-6 reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-2.5 h-2.5 rounded-full bg-electric shadow-[0_0_12px_#38BDF8]"></span>
+              <h3 class="font-display text-lg font-bold text-white" data-i18n="stack_cat_mobile">Mobil Geliştirme</h3>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="skill-pill px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-electric/50 hover:-translate-y-0.5 text-sm text-slate-200 font-medium transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-electric"></span>Flutter</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-electric/50 hover:-translate-y-0.5 text-sm text-slate-200 font-medium transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>Dart</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-electric/50 hover:-translate-y-0.5 text-sm text-slate-200 font-medium transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>Kotlin</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-electric/50 hover:-translate-y-0.5 text-sm text-slate-200 font-medium transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-300"></span>Riverpod</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-electric/50 hover:-translate-y-0.5 text-sm text-slate-200 font-medium transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>Clean Architecture</span>
+            </div>
+          </div>
+
+          <!-- Web & Backend Group -->
+          <div class="spotlight-card rounded-2xl p-6 reveal" style="transition-delay: 90ms;">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emeraldAccent shadow-[0_0_12px_#10B981]"></span>
+              <h3 class="font-display text-lg font-bold text-white" data-i18n="stack_cat_web">Web &amp; Backend</h3>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="skill-pill px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-emeraldAccent/50 hover:-translate-y-0.5 text-sm text-slate-200 font-medium transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>Astro</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-emeraldAccent/50 hover:-translate-y-0.5 text-sm text-slate-200 font-medium transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Tailwind CSS</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-emeraldAccent/50 hover:-translate-y-0.5 text-sm text-slate-200 font-medium transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent"></span>Supabase</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-emeraldAccent/50 hover:-translate-y-0.5 text-sm text-slate-200 font-medium transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Firebase</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-emeraldAccent/50 hover:-translate-y-0.5 text-sm text-slate-200 font-medium transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>FastAPI</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-emeraldAccent/50 hover:-translate-y-0.5 text-sm text-slate-200 font-medium transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>PostgreSQL</span>
+            </div>
+          </div>
+
+          <!-- AI & Tools Group -->
+          <div class="spotlight-card rounded-2xl p-6 reveal" style="transition-delay: 180ms;">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigoAccent shadow-[0_0_12px_#6366F1]"></span>
+              <h3 class="font-display text-lg font-bold text-white" data-i18n="stack_cat_ai">Yapay Zekâ &amp; Araçlar</h3>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="skill-pill px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-indigoAccent/50 hover:-translate-y-0.5 text-sm text-slate-200 font-medium transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-yellow-300"></span>Python</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-indigoAccent/50 hover:-translate-y-0.5 text-sm text-slate-200 font-medium transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>PyTorch</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-indigoAccent/50 hover:-translate-y-0.5 text-sm text-slate-200 font-medium transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>OpenCV</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-indigoAccent/50 hover:-translate-y-0.5 text-sm text-slate-200 font-medium transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>YOLOv8</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-indigoAccent/50 hover:-translate-y-0.5 text-sm text-slate-200 font-medium transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>Git &amp; GitHub</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-indigoAccent/50 hover:-translate-y-0.5 text-sm text-slate-200 font-medium transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span>Figma</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FEATURED PROJECTS SHOWCASE (Filter + Detail Modal)
+    ========================================================== -->
+    <section id="projects" class="py-20 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-electric" data-i18n="proj_kicker">// Seçili Çalışmalar</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2" data-i18n="proj_title">Öne Çıkan Projeler</h2>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div class="flex flex-wrap gap-2" id="project-filters">
+            <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-electric text-obsidian font-semibold transition cursor-pointer" data-i18n="filter_all">Tümü</button>
+            <button type="button" data-filter="mobile" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition cursor-pointer" data-i18n="filter_mobile">Mobil</button>
+            <button type="button" data-filter="web" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition cursor-pointer">Web</button>
+            <button type="button" data-filter="ai" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition cursor-pointer" data-i18n="filter_ai">Yapay Zekâ</button>
+          </div>
+        </div>
+
+        <!-- Projects Grid (Rendered via JS for clean i18n + modal binding) -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXPERIENCE & JOURNEY TIMELINE
+    ========================================================== -->
+    <section id="journey" class="py-20 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="mb-14 reveal">
+          <span class="font-mono text-xs uppercase tracking-widest text-electric" data-i18n="journey_kicker">// Deneyim & Eğitim</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2" data-i18n="journey_title">Yolculuğum</h2>
+        </div>
+
+        <div class="relative pl-8 sm:pl-10 space-y-8 before:content-[''] before:absolute before:left-[11px] sm:before:left-[15px] before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-electric before:via-indigoAccent/60 before:to-transparent">
+          <!-- Item 1 -->
+          <div class="timeline-item reveal relative">
+            <span class="timeline-node absolute -left-[27px] sm:-left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-700 border-2 border-electric"></span>
+            <div class="spotlight-card rounded-2xl p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="font-display text-lg sm:text-xl font-bold text-white">SeninMarkan &amp; Freelance</h3>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-emeraldAccent/15 text-emeraldAccent border border-emeraldAccent/30" data-i18n="j1_date">Güncel</span>
+              </div>
+              <div class="text-electric text-sm font-medium mb-2" data-i18n="j1_role">Kurucu Ortak &amp; Mobil / Web Geliştirici</div>
+              <p class="text-slate-300/90 text-sm leading-relaxed" data-i18n="j1_desc">
+                İşletmeler ve girişimler için Flutter, Astro ve Supabase tabanlı yüksek hızlı web vitrinleri ve uçtan uca mobil uygulamalar geliştiriyorum.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="timeline-item reveal relative">
+            <span class="timeline-node absolute -left-[27px] sm:-left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-700 border-2 border-electric"></span>
+            <div class="spotlight-card rounded-2xl p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="font-display text-lg sm:text-xl font-bold text-white">ATABAUM (Atatürk Üniversitesi)</h3>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-white/5 text-slate-300 border border-white/10" data-i18n="j2_date">Yarı Zamanlı</span>
+              </div>
+              <div class="text-electric text-sm font-medium mb-2" data-i18n="j2_role">Web Geliştirici &amp; İçerik Yönetimi</div>
+              <p class="text-slate-300/90 text-sm leading-relaxed" data-i18n="j2_desc">
+                Üniversite bünyesindeki web arayüzlerinin güncellenmesi, dijital içerik yönetimi ve teknik iyileştirme süreçlerinde görev aldım.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="timeline-item reveal relative">
+            <span class="timeline-node absolute -left-[27px] sm:-left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-700 border-2 border-electric"></span>
+            <div class="spotlight-card rounded-2xl p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="font-display text-lg sm:text-xl font-bold text-white">MISSoft Dijital Dönüşüm</h3>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-white/5 text-slate-300 border border-white/10" data-i18n="j3_date">Staj</span>
+              </div>
+              <div class="text-electric text-sm font-medium mb-2" data-i18n="j3_role">Yazılım Mühendisliği Stajyeri</div>
+              <p class="text-slate-300/90 text-sm leading-relaxed" data-i18n="j3_desc">
+                Ekip içi süreçlerle Flutter, FastAPI ve MSSQL kullanarak kurumsal bir mobil uygulamanın geliştirme ve API entegrasyon aşamalarında yer aldım.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="timeline-item reveal relative">
+            <span class="timeline-node absolute -left-[27px] sm:-left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-700 border-2 border-amber-400"></span>
+            <div class="spotlight-card teknofest-card rounded-2xl p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="font-display text-lg sm:text-xl font-bold text-white">Teknofest 2024</h3>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">Finalist 🏆</span>
+              </div>
+              <div class="text-amber-300 text-sm font-medium mb-2" data-i18n="j4_role">Turizm Teknolojileri — SmartStay</div>
+              <p class="text-slate-300/90 text-sm leading-relaxed" data-i18n="j4_desc">
+                Çok dilli akıllı turizm mobil uygulamamız SmartStay ile Teknofest 2024 finallerinde projemizi temsil ettik.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="timeline-item reveal relative">
+            <span class="timeline-node absolute -left-[27px] sm:-left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-700 border-2 border-indigoAccent"></span>
+            <div class="spotlight-card rounded-2xl p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="font-display text-lg sm:text-xl font-bold text-white">Atatürk Üniversitesi</h3>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-indigoAccent/15 text-indigo-300 border border-indigoAccent/30" data-i18n="j5_date">Lisans</span>
+              </div>
+              <div class="text-electric text-sm font-medium mb-2" data-i18n="j5_role">Bilgisayar Mühendisliği</div>
+              <p class="text-slate-300/90 text-sm leading-relaxed" data-i18n="j5_desc">
+                Algoritmalar, yazılım mimarisi, veritabanı sistemleri ve derin öğrenme / görüntü işleme üzerine akademik ve pratik çalışmalar.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACT & CTA SECTION
+    ========================================================== -->
+    <section id="contact" class="relative py-20 sm:py-28 px-4 sm:px-6 overflow-hidden">
+      <div class="aurora-blob w-96 h-96 bg-electric/30 bottom-0 left-1/2 -translate-x-1/2"></div>
+
+      <div class="max-w-5xl mx-auto">
+        <div class="spotlight-card rounded-3xl p-8 sm:p-12 text-center reveal">
+          <span class="font-mono text-xs uppercase tracking-widest text-electric" data-i18n="contact_kicker">// İletişim</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-3 mb-4" data-i18n="contact_title">
+            Bir fikrin veya projen mi var? Konuşalım.
+          </h2>
+          <p class="text-slate-300/90 max-w-xl mx-auto text-sm sm:text-base mb-8" data-i18n="contact_desc">
+            Yeni bir mobil uygulama, hızlı bir web ürünü ya da teknik iş birliği için aşağıdaki kanallardan doğrudan ulaşabilirsin.
+          </p>
+
+          <!-- Direct Action Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto mb-8">
+            <a href="https://github.com/Tunahanozgenc" target="_blank" rel="noopener noreferrer"
+              class="p-5 rounded-2xl bg-white/[0.04] hover:bg-electric/10 border border-white/10 hover:border-electric/40 transition flex flex-col items-center gap-2 group">
+              <svg class="w-6 h-6 fill-current text-white group-hover:text-electric transition" viewBox="0 0 24 24">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              <span class="font-semibold text-white text-sm">GitHub</span>
+              <span class="font-mono text-xs text-slate-400">@Tunahanozgenc</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/tunahan-%C3%B6zgen%C3%A7-0b582225b/" target="_blank" rel="noopener noreferrer"
+              class="p-5 rounded-2xl bg-white/[0.04] hover:bg-sky-500/10 border border-white/10 hover:border-sky-400/40 transition flex flex-col items-center gap-2 group">
+              <svg class="w-6 h-6 fill-current text-sky-400 group-hover:scale-110 transition" viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+              <span class="font-semibold text-white text-sm">LinkedIn</span>
+              <span class="font-mono text-xs text-slate-400">Tunahan Özgenç</span>
+            </a>
+
+            <a href="https://seninmarkan.vercel.app" target="_blank" rel="noopener noreferrer"
+              class="p-5 rounded-2xl bg-white/[0.04] hover:bg-indigoAccent/10 border border-white/10 hover:border-indigoAccent/40 transition flex flex-col items-center gap-2 group">
+              <svg class="w-6 h-6 text-indigo-400 group-hover:scale-110 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+              </svg>
+              <span class="font-semibold text-white text-sm">SeninMarkan</span>
+              <span class="font-mono text-xs text-slate-400">seninmarkan.vercel.app</span>
+            </a>
+          </div>
+
+          <!-- Copy GitHub Link Button -->
+          <button id="copy-github-btn" type="button"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/5 hover:bg-electric/15 border border-white/10 hover:border-electric/40 text-sm font-mono text-slate-200 hover:text-electric transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span data-i18n="copy_github">GitHub Linkini Kopyala</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/10 py-8 px-4 sm:px-6 bg-obsidian/80 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+      <div class="font-mono">
+        &copy; <span id="year"></span> <span class="text-white">Tunahan Özgenç</span> — <span data-i18n="footer_note">Temiz kod &amp; gerçek ürünler.</span>
+      </div>
+      <a href="#hero" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-electric transition">
+        <span data-i18n="back_to_top">Yukarı Çık</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       PROJECT DETAIL MODAL
+  ========================================================== -->
+  <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="modal-panel w-full max-w-2xl rounded-3xl bg-[#0B1120] border border-white/15 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-white/[0.02]">
+        <div class="flex items-center gap-3">
+          <span id="modal-status" class="font-mono text-xs px-2.5 py-1 rounded-full"></span>
+          <span id="modal-category" class="font-mono text-xs text-slate-400"></span>
+        </div>
+        <button id="modal-close" type="button" aria-label="Kapat"
+          class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto space-y-5">
+        <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-white"></h3>
+        <p id="modal-desc" class="text-slate-300 leading-relaxed text-sm sm:text-base"></p>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-electric mb-2.5" data-i18n="modal_arch_title">Mimari &amp; Öne Çıkanlar</h4>
+          <ul id="modal-highlights" class="space-y-2 text-sm text-slate-300"></ul>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-electric mb-2.5" data-i18n="modal_tech_title">Teknolojiler</h4>
+          <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 border-t border-white/10 bg-white/[0.02] flex flex-wrap items-center justify-between gap-3">
+        <div id="modal-action"></div>
+        <button id="modal-close-btn" type="button"
+          class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-slate-200 transition cursor-pointer" data-i18n="modal_close">
+          Kapat
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-slateGlass border border-electric/40 text-white text-sm font-mono shadow-2xl flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-emeraldAccent"></span>
+    <span id="toast-msg">Kopyalandı!</span>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Set current year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      /* ---------------------------------------------------------
+         1. I18N DICTIONARY (TR / EN)
+      --------------------------------------------------------- */
+      let currentLang = 'tr';
+
+      const translations = {
+        tr: {
+          nav_about: 'Hakkımda',
+          nav_stack: 'Yetenekler',
+          nav_projects: 'Projeler',
+          nav_journey: 'Yolculuk',
+          nav_contact: 'İletişim',
+          hero_status: 'Aktif Geliştirici • Mobil & Web',
+          hero_desc: 'Süslü kavramlar biriktirmek yerine sıfırdan çalışan, uçtan uca mobil ve web ürünleri geliştiriyorum. Temiz mimari, yüksek hız ve gerçek kullanıcı deneyimi odağıyla fikirleri canlı sistemlere dönüştürüyorum.',
+          hero_cta_projects: 'Projeleri İncele',
+          about_kicker: '// Yaklaşım & Odak',
+          about_title: 'Koddan Ürüne Mühendislik',
+          bento1_title: 'Teoriden Ürüne',
+          bento1_desc: 'Atatürk Üniversitesi Bilgisayar Mühendisliği öğrencisi olarak odağım, kullanılmayan terimler listelemek değil; sahada çalışan, gerçek kullanıcıların dokunduğu ürünler çıkarmak. Mobil arayüzden veritabanı güvenliğine kadar süreci uçtan uca sahipleniyorum.',
+          bento2_title: "Teknofest '24 Finalist",
+          bento2_desc: 'Turizm Teknolojileri kategorisinde geliştirdiğimiz akıllı turizm mobil uygulaması SmartStay ile Türkiye finallerine kaldık.',
+          bento3_title: 'Mimari Disiplin',
+          bento3_desc: 'Büyüdükçe dağılmayan projeler için sürdürülebilir klasörleme, katman ayrımı ve veri güvenliğini ilk günden kurguluyorum.',
+          bento4_title: 'Çoklu Platform Ekosistemi',
+          bento4_desc: 'Farklı platformları tek bir ürün vizyonunda birleştiriyorum.',
+          plat_mobile: 'Mobil',
+          stack_kicker: '// Teknoloji Yığını',
+          stack_title: 'Aktif Kullandığım Teknolojiler',
+          stack_cat_mobile: 'Mobil Geliştirme',
+          stack_cat_web: 'Web & Backend',
+          stack_cat_ai: 'Yapay Zekâ & Araçlar',
+          proj_kicker: '// Seçili Çalışmalar',
+          proj_title: 'Öne Çıkan Projeler',
+          filter_all: 'Tümü',
+          filter_mobile: 'Mobil',
+          filter_ai: 'Yapay Zekâ',
+          journey_kicker: '// Deneyim & Eğitim',
+          journey_title: 'Yolculuğum',
+          j1_date: 'Güncel',
+          j1_role: 'Kurucu Ortak & Mobil / Web Geliştirici',
+          j1_desc: 'İşletmeler ve girişimler için Flutter, Astro ve Supabase tabanlı yüksek hızlı web vitrinleri ve uçtan uca mobil uygulamalar geliştiriyorum.',
+          j2_date: 'Yarı Zamanlı',
+          j2_role: 'Web Geliştirici & İçerik Yönetimi',
+          j2_desc: 'Üniversite bünyesindeki web arayüzlerinin güncellenmesi, dijital içerik yönetimi ve teknik iyileştirme süreçlerinde görev aldım.',
+          j3_date: 'Staj',
+          j3_role: 'Yazılım Mühendisliği Stajyeri',
+          j3_desc: 'Ekip içi süreçlerle Flutter, FastAPI ve MSSQL kullanarak kurumsal bir mobil uygulamanın geliştirme ve API entegrasyon aşamalarında yer aldım.',
+          j4_role: 'Turizm Teknolojileri — SmartStay',
+          j4_desc: 'Çok dilli akıllı turizm mobil uygulamamız SmartStay ile Teknofest 2024 finallerinde projemizi temsil ettik.',
+          j5_date: 'Lisans',
+          j5_role: 'Bilgisayar Mühendisliği',
+          j5_desc: 'Algoritmalar, yazılım mimarisi, veritabanı sistemleri ve derin öğrenme / görüntü işleme üzerine akademik ve pratik çalışmalar.',
+          contact_kicker: '// İletişim',
+          contact_title: 'Bir fikrin veya projen mi var? Konuşalım.',
+          contact_desc: 'Yeni bir mobil uygulama, hızlı bir web ürünü ya da teknik iş birliği için aşağıdaki kanallardan doğrudan ulaşabilirsin.',
+          copy_github: 'GitHub Linkini Kopyala',
+          copied_toast: 'GitHub linki kopyalandı!',
+          footer_note: 'Temiz kod & gerçek ürünler.',
+          back_to_top: 'Yukarı Çık',
+          modal_arch_title: 'Mimari & Öne Çıkanlar',
+          modal_tech_title: 'Teknolojiler',
+          modal_close: 'Kapat',
+          modal_live: 'Canlı Siteyi Aç',
+          modal_private: 'Private Repo • Demo Talep Et',
+          card_details: 'Detayları Gör',
+          typewriter: [
+            'Flutter & Kotlin Mobil Geliştirici',
+            'Astro & Supabase Web Ürünleri',
+            'Bilgisayar Mühendisliği Öğrencisi',
+            'Görüntü İşleme & Deep Learning',
+          ],
+        },
+        en: {
+          nav_about: 'About',
+          nav_stack: 'Stack',
+          nav_projects: 'Projects',
+          nav_journey: 'Journey',
+          nav_contact: 'Contact',
+          hero_status: 'Active Builder • Mobile & Web',
+          hero_desc: 'Instead of collecting buzzwords, I build working end-to-end mobile and web products from scratch. Focused on clean architecture, speed, and real-world user experience.',
+          hero_cta_projects: 'Explore Projects',
+          about_kicker: '// Approach & Focus',
+          about_title: 'Engineering From Idea to Product',
+          bento1_title: 'Theory to Product',
+          bento1_desc: 'As a Computer Engineering student at Atatürk University, my focus is shipping real products people actually use—owning the process from mobile UI to database security.',
+          bento2_title: "Teknofest '24 Finalist",
+          bento2_desc: 'Reached the national finals in the Tourism Technologies category with our smart tourism mobile application SmartStay.',
+          bento3_title: 'Architectural Discipline',
+          bento3_desc: 'Designing scalable folder structures, clear layer separation, and row-level security from day one so projects stay maintainable.',
+          bento4_title: 'Multi-Platform Ecosystem',
+          bento4_desc: 'Bringing mobile, web, backend, and AI together under one cohesive product vision.',
+          plat_mobile: 'Mobile',
+          stack_kicker: '// Tech Stack',
+          stack_title: 'Technologies I Actually Use',
+          stack_cat_mobile: 'Mobile Development',
+          stack_cat_web: 'Web & Backend',
+          stack_cat_ai: 'AI & Daily Tools',
+          proj_kicker: '// Selected Work',
+          proj_title: 'Featured Projects',
+          filter_all: 'All',
+          filter_mobile: 'Mobile',
+          filter_ai: 'AI',
+          journey_kicker: '// Experience & Education',
+          journey_title: 'My Journey',
+          j1_date: 'Present',
+          j1_role: 'Co-Founder & Mobile / Web Developer',
+          j1_desc: 'Building high-speed web storefronts and end-to-end mobile applications for businesses and startups using Flutter, Astro, and Supabase.',
+          j2_date: 'Part-Time',
+          j2_role: 'Web Developer & Content Management',
+          j2_desc: 'Maintained university web interfaces, managed digital content workflows, and delivered technical front-end improvements.',
+          j3_date: 'Internship',
+          j3_role: 'Software Engineering Intern',
+          j3_desc: 'Collaborated in a team to build a corporate mobile application using Flutter, FastAPI, and MSSQL with full API integration.',
+          j4_role: 'Tourism Technologies — SmartStay',
+          j4_desc: 'Represented our multilingual smart tourism mobile application SmartStay at the Teknofest 2024 national finals.',
+          j5_date: 'B.Sc.',
+          j5_role: 'Computer Engineering',
+          j5_desc: 'Academic and practical work in algorithms, software architecture, database systems, and deep learning / computer vision.',
+          contact_kicker: '// Contact',
+          contact_title: 'Have an idea or project? Let’s talk.',
+          contact_desc: 'Reach out directly through any of the channels below for a new mobile app, fast web product, or technical collaboration.',
+          copy_github: 'Copy GitHub Link',
+          copied_toast: 'GitHub link copied!',
+          footer_note: 'Clean code & real products.',
+          back_to_top: 'Back to Top',
+          modal_arch_title: 'Architecture & Highlights',
+          modal_tech_title: 'Technologies',
+          modal_close: 'Close',
+          modal_live: 'Visit Live Site',
+          modal_private: 'Private Repo • Request Demo',
+          card_details: 'View Details',
+          typewriter: [
+            'Flutter & Kotlin Mobile Developer',
+            'Astro & Supabase Web Products',
+            'Computer Engineering Student',
+            'Computer Vision & Deep Learning',
+          ],
+        },
+      };
+
+      /* ---------------------------------------------------------
+         2. PROJECTS DATA (TR / EN)
+      --------------------------------------------------------- */
+      const projectsData = [
+        {
+          id: 'legen',
+          category: 'mobile',
+          mockup: 'phone-map',
+          status: { tr: 'Aktif', en: 'Active', color: 'emerald' },
+          title: { tr: 'Legen — Real Estate AI-CRM', en: 'Legen — Real Estate AI-CRM' },
+          shortDesc: {
+            tr: 'Mapbox çevre analizi, WhatsApp Cloud API ve 5 dil desteği sunan çapraz platform emlak AI-CRM uygulaması.',
+            en: 'Cross-platform real estate AI-CRM featuring Mapbox amenity analysis, WhatsApp Cloud API, and 5-language support.',
+          },
+          fullDesc: {
+            tr: 'Emlak danışmanları ve ofis ekipleri için geliştirilen Legen; portföy yönetimi, harita tabanlı yakın çevre analizi, ekip davet akışları ve WhatsApp otomasyonlarını tek bir Flutter uygulamasında birleştirir.',
+            en: 'Built for real estate consultants and agencies, Legen unifies portfolio management, Mapbox-powered nearby amenity analysis, team invite flows, and WhatsApp automation in a single Flutter app.',
+          },
+          highlights: {
+            tr: [
+              '5 dil desteği (TR/EN/RU/AR/DE) ve dinamik yerelleştirme',
+              'Mapbox ile ilan çevresindeki okul, ulaşım ve sosyal alan analizi',
+              'Supabase RLS ile rol tabanlı ekip ve müşteri verisi güvenliği',
+              'WhatsApp Cloud API & n8n ile otomatik müşteri bildirim akışları',
+            ],
+            en: [
+              '5-language localization with seamless runtime switching',
+              'Mapbox nearby amenity & location scoring for listings',
+              'Role-based team and client data isolation via Supabase RLS',
+              'Automated client messaging via WhatsApp Cloud API & n8n',
+            ],
+          },
+          tags: ['Flutter', 'Supabase', 'Mapbox', 'WhatsApp API', 'n8n'],
+          liveUrl: null,
+        },
+        {
+          id: 'bibakim',
+          category: 'mobile',
+          mockup: 'phone-qr',
+          status: { tr: 'Geliştiriliyor', en: 'In Progress', color: 'sky' },
+          title: { tr: "Bi'Bakım", en: "Bi'Bakım" },
+          shortDesc: {
+            tr: 'Özel fizik animasyonlu onboarding, rol tabanlı işletme paneli ve QR check-in içeren salon randevu platformu.',
+            en: 'Salon discovery & appointment platform with custom physics onboarding, role-based business panels, and QR check-in.',
+          },
+          fullDesc: {
+            tr: 'Kuaför ve güzellik salonlarını kullanıcılarla buluşturan Bi’Bakım; hızlı randevu akışı, işletmelere özel yönetim ekranları ve kapıda QR ile randevu doğrulama sistemi sunar.',
+            en: 'Connecting users with barber and beauty salons, Bi’Bakım delivers fast booking flows, dedicated business management panels, and instant QR check-in verification.',
+          },
+          highlights: {
+            tr: [
+              'Özel fizik tabanlı onboarding ve akıcı mikro-etkileşimler',
+              'Müşteri ve İşletme için ayrıştırılmış rol tabanlı paneller',
+              'QR kod ile hızlı check-in ve randevu durum güncelleme',
+              'Supabase & Firebase bildirim altyapısı entegrasyonu',
+            ],
+            en: [
+              'Custom physics-based onboarding and smooth micro-interactions',
+              'Role-based customer and business owner dashboards',
+              'Instant QR check-in and real-time booking status updates',
+              'Hybrid Supabase database & Firebase push notifications',
+            ],
+          },
+          tags: ['Flutter', 'Supabase', 'Firebase', 'QR Check-in'],
+          liveUrl: null,
+        },
+        {
+          id: 'palandoken',
+          category: 'mobile',
+          mockup: 'phone-ski',
+          status: { tr: 'Geliştiriliyor', en: 'In Progress', color: 'sky' },
+          title: { tr: 'Palandöken Mobile', en: 'Palandöken Mobile' },
+          shortDesc: {
+            tr: 'İnteraktif kayak ekipmanı boyut sihirbazı, QR rezervasyon ve TR/EN/RU destekli kayak merkezi uygulaması.',
+            en: 'Ski resort companion app with an interactive equipment sizing wizard, QR reservation flow, and TR/EN/RU localization.',
+          },
+          fullDesc: {
+            tr: 'Palandöken Kayak Merkezi ziyaretçileri için tasarlanan uygulama; boy/kilo ve seviyeye göre ekipman önerisi, hızlı QR rezervasyon ve çok dilli pist/hizmet rehberi sunar.',
+            en: 'Designed for Palandöken Ski Resort visitors, featuring a personalized ski equipment sizing wizard, QR rental reservation flow, and multilingual resort guidance.',
+          },
+          highlights: {
+            tr: [
+              'Boy, kilo ve seviyeye göre interaktif kayak ekipmanı hesaplama sihirbazı',
+              'Riverpod & GoRouter ile temiz state ve navigasyon mimarisi',
+              'TR / EN / RU çok dilli kullanıcı deneyimi',
+              'QR tabanlı ekipman teslim ve rezervasyon takibi',
+            ],
+            en: [
+              'Interactive ski equipment sizing wizard based on height, weight & skill',
+              'Clean state & routing architecture with Riverpod and GoRouter',
+              'Full TR / EN / RU localization for international visitors',
+              'QR-based rental pickup and reservation tracking',
+            ],
+          },
+          tags: ['Flutter', 'Riverpod', 'GoRouter', 'Supabase'],
+          liveUrl: null,
+        },
+        {
+          id: 'seninmarkan',
+          category: 'web',
+          mockup: 'browser',
+          status: { tr: 'Yayında', en: 'Live', color: 'emerald' },
+          title: { tr: 'SeninMarkan', en: 'SeninMarkan' },
+          shortDesc: {
+            tr: 'Yerel işletmeler için yüksek hızlı, çok sektörlü modern web vitrini ve dijital stüdyo platformu.',
+            en: 'High-speed multi-sector web showcase and digital storefront studio built for local businesses.',
+          },
+          fullDesc: {
+            tr: 'Astro ve Tailwind CSS ile maksimum sayfa hızı ve SEO performansı hedefiyle geliştirilen SeninMarkan, işletmelere modern, mobil uyumlu ve hızlı dijital vitrinler sunar.',
+            en: 'Built with Astro and Tailwind CSS for maximum page speed and SEO performance, SeninMarkan delivers modern, mobile-first digital storefronts for local businesses.',
+          },
+          highlights: {
+            tr: [
+              'Astro ile sıfıra yakın JavaScript yükü ve yüksek Lighthouse skoru',
+              'Farklı sektörlere uyarlanabilir modüler bileşen sistemi',
+              'Supabase ile dinamik içerik ve iletişim formu yönetimi',
+              'Vercel üzerinde kesintisiz canlı yayın',
+            ],
+            en: [
+              'Near-zero JS overhead with Astro for top Lighthouse scores',
+              'Modular component system adaptable across multiple sectors',
+              'Supabase-backed dynamic content and lead capture',
+              'Production deployment on Vercel edge network',
+            ],
+          },
+          tags: ['Astro', 'Tailwind CSS', 'Supabase', 'Vercel'],
+          liveUrl: 'https://seninmarkan.vercel.app',
+        },
+        {
+          id: 'smartstay',
+          category: 'mobile',
+          mockup: 'phone-award',
+          status: { tr: 'Finalist', en: 'Finalist', color: 'amber' },
+          title: { tr: 'SmartStay', en: 'SmartStay' },
+          shortDesc: {
+            tr: 'Teknofest 2024 Turizm Teknolojileri kategorisi için geliştirilen akıllı ve çok dilli turizm uygulaması.',
+            en: 'Smart multilingual tourism mobile application developed for the Teknofest 2024 Tourism Technologies finals.',
+          },
+          fullDesc: {
+            tr: 'Turistlerin konaklama, rota ve dil bariyeri sorunlarını çözmek amacıyla geliştirilen SmartStay, gerçek zamanlı çeviri ve konum odaklı önerilerle Teknofest 2024 finallerine kaldı.',
+            en: 'Created to solve accommodation, itinerary, and language barrier challenges for travelers, SmartStay reached the Teknofest 2024 national finals.',
+          },
+          highlights: {
+            tr: [
+              'Teknofest 2024 Turizm Teknolojileri Finalisti 🏆',
+              'Translate API entegrasyonu ile anlık çok dilli iletişim',
+              'Firebase Authentication ve Firestore ile gerçek zamanlı veri akışı',
+              'Kullanıcı dostu rota ve mekan keşif ekranları',
+            ],
+            en: [
+              'Teknofest 2024 Tourism Technologies National Finalist 🏆',
+              'Instant multilingual translation via Translate API',
+              'Real-time data sync with Firebase Auth & Firestore',
+              'Clean itinerary and local discovery mobile screens',
+            ],
+          },
+          tags: ['Flutter', 'Firebase', 'Translate API'],
+          liveUrl: null,
+        },
+        {
+          id: 'cv-research',
+          category: 'ai',
+          mockup: 'neural',
+          status: { tr: 'Akademik', en: 'Research', color: 'indigo' },
+          title: { tr: 'Deep Learning & CV Araştırmaları', en: 'Deep Learning & CV Research' },
+          shortDesc: {
+            tr: '12 mimari üzerinde medikal görüntü sınıflandırma ensemble çalışması ve özel CNN vs. ViT kıyaslamaları.',
+            en: 'Automated medical image classification (12-architecture ensemble) and custom CNN vs. Vision Transformer benchmarks.',
+          },
+          fullDesc: {
+            tr: 'Akademik çalışmalar kapsamında Modified Gingival Index (MGI) medikal görüntü sınıflandırması için 12 farklı derin öğrenme mimarisini kıyaslayan ensemble pipeline ve özel CNN / ViT ablasyon deneyleri geliştirildi.',
+            en: 'Academic computer vision research covering a 12-architecture ensemble pipeline for Modified Gingival Index (MGI) medical image classification and custom CNN vs. Vision Transformer ablation benchmarks.',
+          },
+          highlights: {
+            tr: [
+              'PyTorch & timm ile 12 farklı omurga mimarisinin sistematik kıyaslanması',
+              'Modified Gingival Index (MGI) için ensemble sınıflandırma hattı',
+              'Özel CNN ve Vision Transformer (ViT) ablasyon testleri',
+              'OpenCV ile görüntü ön işleme ve veri artırma (augmentation)',
+            ],
+            en: [
+              'Systematic benchmarking of 12 backbone architectures via PyTorch & timm',
+              'Ensemble classification pipeline for Modified Gingival Index (MGI)',
+              'Custom CNN vs. Vision Transformer (ViT) ablation studies',
+              'Image preprocessing & augmentation pipelines with OpenCV',
+            ],
+          },
+          tags: ['Python', 'PyTorch', 'timm', 'OpenCV'],
+          liveUrl: null,
+        },
+      ];
+
+      /* ---------------------------------------------------------
+         3. PURE CSS/SVG MOCKUP GENERATOR (Zero Broken Images)
+      --------------------------------------------------------- */
+      function getMockupHTML(type) {
+        if (type === 'browser') {
+          return `
+            <div class="h-40 w-full bg-gradient-to-br from-indigo-950/90 via-slate-900 to-sky-950/80 p-4 flex items-center justify-center relative overflow-hidden">
+              <div class="w-4/5 h-28 rounded-xl bg-[#070C18] border border-white/15 shadow-xl overflow-hidden flex flex-col">
+                <div class="px-2.5 py-1.5 bg-white/5 border-b border-white/10 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <div class="ml-2 h-2 w-24 rounded-full bg-white/10"></div>
+                </div>
+                <div class="p-3 grid grid-cols-3 gap-2 flex-1">
+                  <div class="col-span-2 space-y-1.5">
+                    <div class="h-2.5 w-3/4 rounded bg-electric/50"></div>
+                    <div class="h-2 w-full rounded bg-white/10"></div>
+                    <div class="h-2 w-2/3 rounded bg-white/10"></div>
+                  </div>
+                  <div class="rounded-lg bg-gradient-to-br from-electric/30 to-indigoAccent/30 border border-electric/30"></div>
+                </div>
+              </div>
+            </div>`;
+        }
+        if (type === 'neural') {
+          return `
+            <div class="h-40 w-full bg-gradient-to-br from-indigo-950/90 via-[#090F1E] to-purple-950/70 flex items-center justify-center relative overflow-hidden">
+              <svg class="w-56 h-28" viewBox="0 0 220 110" fill="none">
+                <g stroke="rgba(99,102,241,0.45)" stroke-width="1.2">
+                  <line x1="35" y1="25" x2="110" y2="20" /><line x1="35" y1="25" x2="110" y2="55" /><line x1="35" y1="25" x2="110" y2="90" />
+                  <line x1="35" y1="55" x2="110" y2="20" /><line x1="35" y1="55" x2="110" y2="55" /><line x1="35" y1="55" x2="110" y2="90" />
+                  <line x1="35" y1="85" x2="110" y2="20" /><line x1="35" y1="85" x2="110" y2="55" /><line x1="35" y1="85" x2="110" y2="90" />
+                  <line x1="110" y1="20" x2="185" y2="38" /><line x1="110" y1="55" x2="185" y2="38" /><line x1="110" y1="90" x2="185" y2="38" />
+                  <line x1="110" y1="20" x2="185" y2="72" /><line x1="110" y1="55" x2="185" y2="72" /><line x1="110" y1="90" x2="185" y2="72" />
+                </g>
+                <circle cx="35" cy="25" r="5" fill="#38BDF8" /><circle cx="35" cy="55" r="5" fill="#38BDF8" /><circle cx="35" cy="85" r="5" fill="#38BDF8" />
+                <circle cx="110" cy="20" r="6" fill="#6366F1" /><circle cx="110" cy="55" r="6" fill="#818CF8" /><circle cx="110" cy="90" r="6" fill="#6366F1" />
+                <circle cx="185" cy="38" r="6" fill="#10B981" /><circle cx="185" cy="72" r="6" fill="#38BDF8" />
+              </svg>
+            </div>`;
+        }
+        // Stylized Mobile Phone Mockup variants
+        const accentMap = {
+          'phone-map': 'from-sky-950/90 via-slate-900 to-emerald-950/70',
+          'phone-qr': 'from-indigo-950/90 via-slate-900 to-sky-950/80',
+          'phone-ski': 'from-cyan-950/90 via-slate-900 to-indigo-950/80',
+          'phone-award': 'from-amber-950/60 via-slate-900 to-sky-950/80',
+        };
+        const bgGrad = accentMap[type] || accentMap['phone-map'];
+        return `
+          <div class="h-40 w-full bg-gradient-to-br ${bgGrad} flex items-center justify-center relative overflow-hidden">
+            <div class="w-24 h-32 rounded-2xl bg-[#070C18] border-2 border-white/15 shadow-2xl p-2 flex flex-col justify-between translate-y-2">
+              <div class="w-8 h-1 rounded-full bg-white/20 mx-auto"></div>
+              <div class="space-y-1.5 my-auto">
+                <div class="h-8 rounded-lg bg-gradient-to-r from-electric/30 to-indigoAccent/30 border border-electric/30"></div>
+                <div class="h-2 w-4/5 rounded bg-white/15"></div>
+                <div class="h-2 w-3/5 rounded bg-white/10"></div>
+              </div>
+              <div class="flex justify-between px-1">
+                <span class="w-2.5 h-2.5 rounded-full bg-electric/60"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      /* ---------------------------------------------------------
+         4. RENDER PROJECTS & FILTERING
+      --------------------------------------------------------- */
+      let activeFilter = 'all';
+      const projectsGrid = document.getElementById('projects-grid');
+
+      function getStatusBadgeClasses(color) {
+        const map = {
+          emerald: 'bg-emeraldAccent/15 text-emeraldAccent border-emeraldAccent/30',
+          sky: 'bg-electric/15 text-electric border-electric/30',
+          amber: 'bg-amber-400/15 text-amber-300 border-amber-400/30',
+          indigo: 'bg-indigoAccent/15 text-indigo-300 border-indigoAccent/30',
+        };
+        return map[color] || map.sky;
+      }
+
+      function renderProjects() {
+        const filtered = activeFilter === 'all'
+          ? projectsData
+          : projectsData.filter((p) => p.category === activeFilter);
+
+        projectsGrid.innerHTML = filtered.map((proj) => {
+          const badgeClass = getStatusBadgeClasses(proj.status.color);
+          return `
+            <article data-project-id="${proj.id}" class="project-card spotlight-card rounded-2xl flex flex-col cursor-pointer group">
+              ${getMockupHTML(proj.mockup)}
+              <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full border ${badgeClass}">${proj.status[currentLang]}</span>
+                    <span class="font-mono text-[11px] text-slate-400 uppercase">${proj.category}</span>
+                  </div>
+                  <h3 class="font-display text-lg font-bold text-white group-hover:text-electric transition mb-2">${proj.title[currentLang]}</h3>
+                  <p class="text-slate-300/85 text-sm leading-relaxed">${proj.shortDesc[currentLang]}</p>
+                </div>
+
+                <div class="space-y-3 pt-2">
+                  <div class="flex flex-wrap gap-1.5">
+                    ${proj.tags.map((t) => `<span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300">${t}</span>`).join('')}
+                  </div>
+                  <div class="flex items-center justify-between text-xs font-mono text-electric pt-2 border-t border-white/5">
+                    <span>${translations[currentLang].card_details}</span>
+                    <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Re-bind spotlight & click handlers on newly rendered cards
+        bindSpotlightCards();
+        document.querySelectorAll('.project-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const id = card.getAttribute('data-project-id');
+            openProjectModal(id);
+          });
+        });
+      }
+
+      // Filter Button Events
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            b.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition cursor-pointer';
+          });
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-electric text-obsidian font-semibold transition cursor-pointer';
+          renderProjects();
+        });
+      });
+
+      /* ---------------------------------------------------------
+         5. PROJECT DETAIL MODAL
+      --------------------------------------------------------- */
+      const modal = document.getElementById('project-modal');
+      let currentModalProjectId = null;
+
+      function openProjectModal(id) {
+        const proj = projectsData.find((p) => p.id === id);
+        if (!proj) return;
+        currentModalProjectId = id;
+
+        const statusEl = document.getElementById('modal-status');
+        statusEl.textContent = proj.status[currentLang];
+        statusEl.className = `font-mono text-xs px-2.5 py-1 rounded-full border ${getStatusBadgeClasses(proj.status.color)}`;
+
+        document.getElementById('modal-category').textContent = proj.category.toUpperCase();
+        document.getElementById('modal-title').textContent = proj.title[currentLang];
+        document.getElementById('modal-desc').textContent = proj.fullDesc[currentLang];
+
+        document.getElementById('modal-highlights').innerHTML = proj.highlights[currentLang]
+          .map((h) => `<li class="flex items-start gap-2.5"><span class="text-electric mt-1">&#9656;</span><span>${h}</span></li>`)
+          .join('');
+
+        document.getElementById('modal-tags').innerHTML = proj.tags
+          .map((t) => `<span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">${t}</span>`)
+          .join('');
+
+        const actionEl = document.getElementById('modal-action');
+        if (proj.liveUrl) {
+          actionEl.innerHTML = `
+            <a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-electric text-obsidian font-semibold text-sm hover:opacity-90 transition">
+              <span>${translations[currentLang].modal_live}</span>
+              <span>&#8599;</span>
+            </a>`;
+        } else {
+          actionEl.innerHTML = `
+            <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 font-mono text-xs text-slate-300">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              ${translations[currentLang].modal_private}
+            </span>`;
+        }
+
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeProjectModal() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+        currentModalProjectId = null;
+      }
+
+      document.getElementById('modal-close').addEventListener('click', closeProjectModal);
+      document.getElementById('modal-close-btn').addEventListener('click', closeProjectModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeProjectModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeProjectModal();
+      });
+
+      /* ---------------------------------------------------------
+         6. LANGUAGE SWITCHER (TR / EN)
+      --------------------------------------------------------- */
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+
+        // Toggle pill colors
+        document.getElementById('lang-tr').className = lang === 'tr' ? 'text-electric' : 'text-slate-400';
+        document.getElementById('lang-en').className = lang === 'en' ? 'text-electric' : 'text-slate-400';
+
+        // Update all data-i18n elements
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (translations[lang][key]) {
+            el.textContent = translations[lang][key];
+          }
+        });
+
+        // Re-render projects & modal if open
+        renderProjects();
+        if (currentModalProjectId) openProjectModal(currentModalProjectId);
+
+        // Reset typewriter cleanly for new language
+        twIndex = 0;
+        twChar = 0;
+        twDeleting = false;
+      }
+
+      document.getElementById('lang-toggle').addEventListener('click', () => {
+        applyLanguage(currentLang === 'tr' ? 'en' : 'tr');
+      });
+
+      /* ---------------------------------------------------------
+         7. TYPEWRITER ANIMATION
+      --------------------------------------------------------- */
+      const twEl = document.getElementById('typewriter-text');
+      let twIndex = 0;
+      let twChar = 0;
+      let twDeleting = false;
+
+      function tickTypewriter() {
+        const list = translations[currentLang].typewriter;
+        const current = list[twIndex % list.length];
+
+        if (!twDeleting) {
+          twChar++;
+          twEl.textContent = current.slice(0, twChar);
+          if (twChar === current.length) {
+            twDeleting = true;
+            setTimeout(tickTypewriter, 1900);
+            return;
+          }
+          setTimeout(tickTypewriter, 55);
+        } else {
+          twChar--;
+          twEl.textContent = current.slice(0, twChar);
+          if (twChar === 0) {
+            twDeleting = false;
+            twIndex = (twIndex + 1) % list.length;
+            setTimeout(tickTypewriter, 350);
+            return;
+          }
+          setTimeout(tickTypewriter, 28);
+        }
+      }
+      tickTypewriter();
+
+      /* ---------------------------------------------------------
+         8. INTERACTIVE CODE WINDOW & MINI TERMINAL
+      --------------------------------------------------------- */
+      document.querySelectorAll('.code-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-tab');
+          document.querySelectorAll('.code-tab').forEach((t) => {
+            t.className = 'code-tab px-3 py-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 border border-transparent transition cursor-pointer flex items-center gap-1.5';
+          });
+          tab.className = 'code-tab px-3 py-1 rounded-lg bg-electric/15 text-electric border border-electric/30 transition cursor-pointer flex items-center gap-1.5';
+
+          document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+          document.getElementById(`tab-${target}`).classList.remove('hidden');
+
+          if (target === 'terminal') {
+            document.getElementById('terminal-input').focus();
+          }
+        });
+      });
+
+      const termOutput = document.getElementById('terminal-output');
+      const termForm = document.getElementById('terminal-form');
+      const termInput = document.getElementById('terminal-input');
+
+      const termResponses = {
+        help: 'Komutlar: <span class="text-electric">whoami</span>, <span class="text-electric">projects</span>, <span class="text-electric">stack</span>, <span class="text-electric">socials</span>, <span class="text-electric">clear</span>',
+        whoami: 'Tunahan Özgenç — Computer Engineering Student @ Atatürk Univ. | Mobile (Flutter/Kotlin) & Web (Astro/Supabase) Developer.',
+        projects: '1. Legen (Real Estate AI-CRM) • 2. Bi\'Bakım • 3. Palandöken Mobile • 4. SeninMarkan (Live) • 5. SmartStay (Teknofest \'24 Finalist) • 6. Deep Learning CV Research',
+        stack: 'Mobile: Flutter, Dart, Kotlin, Riverpod | Web/Backend: Astro, Tailwind, Supabase, Firebase, FastAPI | AI: Python, PyTorch, OpenCV',
+        socials: 'GitHub: <a href="https://github.com/Tunahanozgenc" target="_blank" class="text-electric underline">github.com/Tunahanozgenc</a> | Web: <a href="https://seninmarkan.vercel.app" target="_blank" class="text-electric underline">seninmarkan.vercel.app</a>',
+      };
+
+      function runCommand(rawCmd) {
+        const cmd = rawCmd.trim().toLowerCase();
+        if (!cmd) return;
+        if (cmd === 'clear') {
+          termOutput.innerHTML = '<div class="text-slate-400">Terminal temizlendi. <span class="text-electric">help</span> yazabilirsin.</div>';
+          return;
+        }
+        const reply = termResponses[cmd] || `<span class="text-rose-400">Komut bulunamadı:</span> ${cmd}. <span class="text-electric">help</span> yaz.`;
+        termOutput.innerHTML += `
+          <div><span class="text-emeraldAccent">tunahan@dev:~$</span> <span class="text-white">${cmd}</span></div>
+          <div class="text-slate-300 pl-2 border-l border-electric/30">${reply}</div>
+        `;
+        termOutput.scrollTop = termOutput.scrollHeight;
+      }
+
+      termForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        runCommand(termInput.value);
+        termInput.value = '';
+      });
+
+      document.querySelectorAll('.term-chip').forEach((chip) => {
+        chip.addEventListener('click', () => runCommand(chip.getAttribute('data-cmd')));
+      });
+
+      /* ---------------------------------------------------------
+         9. MOUSE-TRACKING SPOTLIGHT HOVER EFFECT
+      --------------------------------------------------------- */
+      function bindSpotlightCards() {
+        document.querySelectorAll('.spotlight-card').forEach((card) => {
+          card.onmousemove = (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+          };
+        });
+      }
+      bindSpotlightCards();
+
+      /* ---------------------------------------------------------
+         10. SCROLL REVEAL & ACTIVE NAV INDICATOR
+      --------------------------------------------------------- */
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      window.addEventListener('scroll', () => {
+        let currentId = '';
+        sections.forEach((sec) => {
+          const top = sec.offsetTop - 160;
+          if (window.scrollY >= top) currentId = sec.getAttribute('id');
+        });
+        navLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+        });
+      }, { passive: true });
+
+      // Mobile Menu Toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      /* ---------------------------------------------------------
+         11. COPY GITHUB LINK WITH TOAST (execCommand fallback)
+      --------------------------------------------------------- */
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+
+      document.getElementById('copy-github-btn').addEventListener('click', () => {
+        const text = 'https://github.com/Tunahanozgenc';
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast(translations[currentLang].copied_toast);
+        } catch (err) {
+          showToast(text);
+        }
+        document.body.removeChild(textarea);
+      });
+
+      /* ---------------------------------------------------------
+         12. INTERACTIVE CANVAS CONSTELLATION PARTICLE NETWORK
+      --------------------------------------------------------- */
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let particles = [];
+      const mouse = { x: -9999, y: -9999 };
+
+      function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(Math.floor((width * height) / 18000), 75);
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.6 + 0.6,
+        }));
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      }, { passive: true });
+      window.addEventListener('mouseleave', () => {
+        mouse.x = -9999;
+        mouse.y = -9999;
+      });
+
+      function animateCanvas() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          // Subtle mouse repulsion/attraction glow
+          const dxm = p.x - mouse.x;
+          const dym = p.y - mouse.y;
+          const distM = Math.sqrt(dxm * dxm + dym * dym);
+          if (distM < 140) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - distM / 140) * 0.28})`;
+            ctx.lineWidth = 0.8;
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+
+          // Connect nearby particles
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dx = p.x - p2.x;
+            const dy = p.y - p2.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 125) {
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(148, 163, 184, ${(1 - dist / 125) * 0.12})`;
+              ctx.lineWidth = 0.6;
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
+          }
+
+          ctx.beginPath();
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animateCanvas);
+      }
+
+      // Initialize
+      renderProjects();
+      window.onload = function () {
+        resizeCanvas();
+        animateCanvas();
+      };
+    })();
+  </script>
+</body>
+</html>
