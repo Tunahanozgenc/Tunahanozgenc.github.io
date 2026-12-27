@@ -10,6 +10,9 @@ const LINKS = {
   biseansWeb: 'https://biseans-web.pages.dev/',
   biseansBusiness: 'https://biseans-web.pages.dev/isletmeler-icin',
   seninmarkan: 'https://seninmarkan.vercel.app',
+  seninmarkanRepo: 'https://github.com/Tunahanozgenc/seninmarkan',
+  snowpeak: 'https://snowpeak.ozgenctunahan.workers.dev/tr/',
+  snowpeakRepo: 'https://github.com/Tunahanozgenc/snowpeak',
   github: 'https://github.com/Tunahanozgenc',
   linkedin: 'https://www.linkedin.com/in/tunahan-ozgenc/',
   mobileAppRepo: 'https://github.com/Tunahanozgenc/mobile_app',
@@ -289,33 +292,36 @@ const PROJECTS = [
   {
     id: 'seninmarkan',
     category: 'web',
-    catLabel: { tr: 'Web Platformu', en: 'Web Platform' },
-    status: { tr: 'Yayında', en: 'Live', tone: 'emerald' },
+    catLabel: { tr: 'Web Platformu · 3B', en: 'Web Platform · 3D' },
+    status: { tr: 'Yayında · Public', en: 'Live · Public', tone: 'emerald' },
     title: { tr: 'SeninMarkan', en: 'SeninMarkan' },
     shortDesc: {
-      tr: 'Yerel işletmeler için ultra hızlı, çok sektörlü modern web vitrini ve dijital stüdyo platformu.',
-      en: 'High-speed multi-sector web storefront and digital showcase studio built for local businesses.',
+      tr: 'Sektör duyarlı Three.js sahnesi, özel SM portal mührü logosu ve 6 interaktif sektör demosu sunan dijital ürün stüdyosu.',
+      en: 'Digital product studio with a sector-reactive Three.js hero, custom SM monogram identity, and 6 interactive demos.',
     },
     fullDesc: {
-      tr: 'Astro ve Tailwind CSS ile maksimum yüklenme hızı ve SEO odaklı olarak geliştirilen SeninMarkan, farklı sektörlerdeki işletmelere dakikalar içinde modern ve mobil öncelikli dijital vitrinler sunar.',
-      en: 'Built with Astro and Tailwind CSS for speed and SEO performance, SeninMarkan delivers modular, mobile-first digital storefronts adaptable across multiple industries.',
+      tr: 'Astro 7, Tailwind CSS v4 ve Three.js ile geliştirilen SeninMarkan; berber, güzellik, restoran, kuyumcu, emlak ve yöresel ürün sektörleri için 6 interaktif demo, sıfır çerezli bellek içi durum yönetimi ve katı CI kalite kapıları sunar.',
+      en: 'Built with Astro 7, Tailwind CSS v4, and Three.js, SeninMarkan delivers 6 interactive business demos, cookie-free in-memory state, and automated prebuild/postbuild quality gates.',
     },
     highlights: {
       tr: [
-        'Astro adacık mimarisiyle sıfıra yakın istemci JavaScript yükü',
-        'Farklı sektörlere hızla uyarlanan modüler tasarım sistemi',
-        'Supabase ile dinamik içerik ve iletişim talebi yönetimi',
-        'Vercel edge ağı üzerinde canlı yayın',
+        'Obsidian & Champagne-Gold SM portal mührü logosu ve otomatik marka üretim hattı',
+        'Seçili sektöre göre ışığını değiştiren gecikmeli Three.js WebGL arka planı',
+        '6 sektöre özel canlı etkileşimli demo ve çift görünümlü teklif sihirbazı',
+        'UTF-8, PII, iddia, CSS sınıfı, SEO ve favicon için otomatik kalite kapıları',
       ],
       en: [
-        'Near-zero client JS overhead using Astro architecture',
-        'Modular component system tailored to multiple business verticals',
-        'Dynamic lead capture and content backed by Supabase',
-        'Edge production hosting on Vercel',
+        'Obsidian & Champagne-Gold SM monogram identity with automated brand pipeline',
+        'Deferred Three.js WebGL hero reacting dynamically to each selected sector',
+        '6 interactive business demos paired with a dual-view quote wizard',
+        'Automated prebuild/postbuild checks for encoding, PII, SEO, CSS & favicons',
       ],
     },
-    tags: ['Astro', 'Tailwind CSS', 'Supabase', 'Vercel'],
-    links: [{ labelKey: 'visit_live', url: LINKS.seninmarkan, primary: true }],
+    tags: ['Astro', 'Three.js', 'Tailwind CSS', 'TypeScript', 'Vercel'],
+    links: [
+      { labelKey: 'visit_live', url: LINKS.seninmarkan, primary: true },
+      { labelKey: 'view_github', url: LINKS.seninmarkanRepo },
+    ],
     visual: 'browser',
   },
   {
@@ -351,35 +357,38 @@ const PROJECTS = [
     visual: 'award',
   },
   {
-    id: 'palandoken',
-    category: 'mobile',
-    catLabel: { tr: 'Mobil Uygulama', en: 'Mobile App' },
-    status: { tr: 'Geliştiriliyor', en: 'In Progress', tone: 'quiet' },
-    title: { tr: 'Palandöken Mobile', en: 'Palandöken Mobile' },
+    id: 'snowpeak',
+    categories: ['web', 'mobile'],
+    catLabel: { tr: 'Edge SaaS · 3B', en: 'Edge SaaS · 3D' },
+    status: { tr: 'Yayında · Public', en: 'Live · Public', tone: 'emerald' },
+    title: { tr: 'SnowPeak Palandöken', en: 'SnowPeak Palandöken' },
     shortDesc: {
-      tr: 'İnteraktif kayak ekipmanı boyut sihirbazı, QR kiralama akışı ve TR/EN/RU destekli dağ rehberi.',
-      en: 'Ski resort companion app with an equipment sizing wizard, QR rental reservations, and TR/EN/RU localization.',
+      tr: 'Three.js 3B Palandöken topoğrafyası, 4 dil (TR/EN/RU/AR RTL) desteği ve çok kiracılı Supabase RLS altyapılı kayak platformu.',
+      en: 'Multi-tenant alpine ski rental & pro-shop platform (TR/EN/RU/AR RTL) with a live Three.js 3D terrain & snowfall stage.',
     },
     fullDesc: {
-      tr: 'Palandöken Kayak Merkezi ziyaretçileri için geliştirilen uygulama; boy, kilo ve seviyeye göre ekipman önerisi, QR teslim takibi ve çok dilli pist rehberini tek arayüzde sunar.',
-      en: 'Built for Palandöken Ski Resort guests, pairing an interactive equipment sizing calculator with QR rental pickup and multilingual slope information.',
+      tr: 'Astro 7 SSR ve Cloudflare Workers üzerinde çalışan SnowPeak; interaktif 3B Palandöken sırtı ve kar yağışı sahnesi, ekipman boyut hesaplayıcısı, canlı Yr.no hava telemetrisi ve `/admin` yönetim panelini birleştirir.',
+      en: 'Running on Astro 7 SSR and Cloudflare Workers, SnowPeak combines a procedural 3D alpine terrain stage, equipment sizing lab, live Yr.no telemetry, and a multi-tenant Supabase RLS admin console.',
     },
     highlights: {
       tr: [
-        'Boy, kilo ve seviyeye göre kişiselleştirilmiş kayak/snowboard öneri sihirbazı',
-        'Riverpod ve GoRouter ile modüler durum ve yönlendirme yapısı',
-        'TR / EN / RU tam çok dilli destek',
-        'QR kodlu kiralama ve teslim doğrulama akışı',
+        'Gündüz / Gece kayağı moduyla senkron Three.js 3B dağ sırtı ve kar simülasyonu',
+        'TR / EN / RU ve sağdan sola (RTL) Arapça tam yerelleştirme',
+        'Boy, kilo ve seviyeye göre ekipman önerisi + QR dijital alp kartı',
+        'Cloudflare Workers SSR, Zod doğrulama ve Supabase RLS güvenliği',
       ],
       en: [
-        'Interactive ski & snowboard sizing calculator based on height, weight & skill',
-        'Clean state and navigation layers via Riverpod & GoRouter',
-        'Full TR / EN / RU localization for international visitors',
-        'QR-based rental reservation and pickup verification',
+        'Procedural Three.js 3D ridge & snowfall synced to Day / Night Skiing mode',
+        'Full TR / EN / RU and RTL Arabic localization with logical CSS',
+        'Interactive sizing lab, piste board & 3D digital alpine coupon pass',
+        'Cloudflare Workers SSR with Zod validation and Supabase RLS',
       ],
     },
-    tags: ['Flutter', 'Riverpod', 'GoRouter', 'Supabase'],
-    links: [],
+    tags: ['Astro', 'Cloudflare', 'Three.js', 'Preact', 'Supabase'],
+    links: [
+      { labelKey: 'visit_live', url: LINKS.snowpeak, primary: true },
+      { labelKey: 'view_github', url: LINKS.snowpeakRepo },
+    ],
     visual: 'elevation',
   },
   {
@@ -755,22 +764,26 @@ function getConsoleResponse(cmd) {
   switch (cmd) {
     case 'help':
       return tr
-        ? 'Komutlar: <code>biseans</code>, <code>whoami</code>, <code>projects</code>, <code>stack</code>, <code>links</code>, <code>clear</code>'
-        : 'Commands: <code>biseans</code>, <code>whoami</code>, <code>projects</code>, <code>stack</code>, <code>links</code>, <code>clear</code>';
+        ? 'Komutlar: <code>biseans</code>, <code>snowpeak</code>, <code>whoami</code>, <code>projects</code>, <code>stack</code>, <code>links</code>, <code>clear</code>'
+        : 'Commands: <code>biseans</code>, <code>snowpeak</code>, <code>whoami</code>, <code>projects</code>, <code>stack</code>, <code>links</code>, <code>clear</code>';
     case 'biseans':
       return tr
         ? `Bi'Seans — Kuaför, güzellik &amp; klinik randevu ekosistemi.<br/>• Web: <a href="${LINKS.biseansWeb}" target="_blank" rel="noopener noreferrer">${LINKS.biseansWeb}</a><br/>• İşletmeler İçin: <a href="${LINKS.biseansBusiness}" target="_blank" rel="noopener noreferrer">${LINKS.biseansBusiness}</a>`
         : `Bi'Seans — Discovery, booking &amp; SaaS suite for beauty studios.<br/>• Consumer Web: <a href="${LINKS.biseansWeb}" target="_blank" rel="noopener noreferrer">${LINKS.biseansWeb}</a><br/>• For Businesses: <a href="${LINKS.biseansBusiness}" target="_blank" rel="noopener noreferrer">${LINKS.biseansBusiness}</a>`;
+    case 'snowpeak':
+      return tr
+        ? `SnowPeak Palandöken — Three.js 3B topoğrafya &amp; çok kiracılı kayak platformu.<br/>• Canlı: <a href="${LINKS.snowpeak}" target="_blank" rel="noopener noreferrer">${LINKS.snowpeak}</a><br/>• Repo: <a href="${LINKS.snowpeakRepo}" target="_blank" rel="noopener noreferrer">${LINKS.snowpeakRepo}</a>`
+        : `SnowPeak Palandöken — Multi-tenant alpine platform with Three.js 3D terrain.<br/>• Live: <a href="${LINKS.snowpeak}" target="_blank" rel="noopener noreferrer">${LINKS.snowpeak}</a><br/>• Repo: <a href="${LINKS.snowpeakRepo}" target="_blank" rel="noopener noreferrer">${LINKS.snowpeakRepo}</a>`;
     case 'whoami':
       return tr
         ? 'Tunahan Özgenç · Bilgisayar Mühendisliği @ Atatürk Üniversitesi · Bi\'Seans Kurucusu · Teknofest \'24 Finalisti'
         : 'Tunahan Özgenç · Computer Engineering @ Atatürk University · Founder of Bi\'Seans · Teknofest \'24 Finalist';
     case 'projects':
-      return "1. Bi'Seans (Live Web) · 2. Legen AI-CRM · 3. SeninMarkan (Live) · 4. SmartStay (Teknofest '24) · 5. Palandöken Mobile · 6. CV Research";
+      return "1. Bi'Seans (Live Web) · 2. SnowPeak Palandöken (Live + Public Repo) · 3. SeninMarkan (Live + Public Repo) · 4. Legen AI-CRM · 5. SmartStay (Teknofest '24) · 6. CV Research";
     case 'stack':
-      return 'Mobile: Flutter, Dart, Kotlin, Riverpod · Web/Backend: Supabase RLS, Firebase, FastAPI, Astro, Cloudflare Pages · AI: PyTorch, timm, OpenCV';
+      return 'Mobile: Flutter, Dart, Kotlin, Riverpod · Web/3D/Backend: Astro, Three.js, Supabase RLS, Cloudflare Workers, FastAPI · AI: PyTorch, timm, OpenCV';
     case 'links':
-      return `GitHub: <a href="${LINKS.github}" target="_blank" rel="noopener noreferrer">@Tunahanozgenc</a> · LinkedIn: <a href="${LINKS.linkedin}" target="_blank" rel="noopener noreferrer">in/tunahan-ozgenc</a> · SeninMarkan: <a href="${LINKS.seninmarkan}" target="_blank" rel="noopener noreferrer">seninmarkan.vercel.app</a>`;
+      return `GitHub: <a href="${LINKS.github}" target="_blank" rel="noopener noreferrer">@Tunahanozgenc</a> · SnowPeak: <a href="${LINKS.snowpeak}" target="_blank" rel="noopener noreferrer">snowpeak</a> · SeninMarkan: <a href="${LINKS.seninmarkan}" target="_blank" rel="noopener noreferrer">seninmarkan</a> · LinkedIn: <a href="${LINKS.linkedin}" target="_blank" rel="noopener noreferrer">in/tunahan-ozgenc</a>`;
     default:
       return tr
         ? `Bilinmeyen komut: <code>${escapeHTML(cmd)}</code> — <code>help</code> deneyebilirsin.`
